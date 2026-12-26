@@ -42,7 +42,7 @@ div
     h3 View statistics for:
     .form-group(ng-class='{ "has-error": !main.sparqlEndpointInputValid && main.sparqlEndpointInputHasFocus, "has-success": main.sparqlEndpointInputValid && main.sparqlEndpointInputHasFocus }')
       label.control-label SPARQL Endpoint:
-      i.glyphicon.glyphicon-info-sign.pull-right(uib-tooltip-placement="left",uib-tooltip="If your endpoint isn't working, it may not be setting appropriate CORS headers. If so, you can try it with 'http://ldf.fi/corsproxy/'' prepended (e.g. http://ldf.fi/corsproxy/dbpedia.org/sparql)")
+      i.glyphicon.glyphicon-info-sign.pull-right(uib-tooltip-placement="left",uib-tooltip="If your endpoint isn't working, it may not be setting appropriate CORS headers. If so, you can try it with 'https://ldf.fi/corsproxy/'' prepended (e.g. https://ldf.fi/corsproxy/dbpedia.org/sparql)")
       input.form-control(type='text', ng-model='main.sparqlEndpointInput', ng-blur='main.sparqlEndpoint = main.sparqlEndpointInputValid ? main.sparqlEndpointInput : main.sparqlEndpoint ; main.sparqlEndpointInputHasFocus = !main.sparqlEndpointInputValid', ng-focus='main.sparqlEndpointInputHasFocus = true')
     .form-group
       label.control-label Graph:
@@ -61,7 +61,7 @@ div
     h3 Compare against:
     .form-group(ng-class='{ "has-error": !compare.sparqlEndpointInputValid && compare.sparqlEndpointInputHasFocus, "has-success": compare.sparqlEndpointInputValid && compare.sparqlEndpointInputHasFocus }')
       label.control-label SPARQL Endpoint:
-      i.glyphicon.glyphicon-info-sign.pull-right(uib-tooltip-placement="left",uib-tooltip="If your endpoint isn't working, it may not be setting appropriate CORS headers. If so, you can try it with 'http://ldf.fi/corsproxy/'' prepended (e.g. http://ldf.fi/corsproxy/dbpedia.org/sparql)")
+      i.glyphicon.glyphicon-info-sign.pull-right(uib-tooltip-placement="left",uib-tooltip="If your endpoint isn't working, it may not be setting appropriate CORS headers. If so, you can try it with 'https://ldf.fi/corsproxy/'' prepended (e.g. https://ldf.fi/corsproxy/dbpedia.org/sparql)")
       input.form-control(type='text', ng-model='compare.sparqlEndpointInput', ng-blur='compare.sparqlEndpoint = compare.sparqlEndpointInputValid ? compare.sparqlEndpointInput : compare.sparqlEndpoint ; compare.sparqlEndpointInputHasFocus = !compare.sparqlEndpointInputValid', ng-focus='compare.sparqlEndpointInputHasFocus = true')
     .form-group
       label.control-label Graph:
