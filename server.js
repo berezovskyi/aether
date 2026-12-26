@@ -22,19 +22,28 @@ const MIME = {
 };
 
 const server = http.createServer((req, res) => {
-  let urlPath = decodeURIComponent(req.url.split('?')[0]);
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent(req.url.split('?')[0]);
+  } catch (e) {
+    res.writeHead(400);
+    res.end('Bad Request');
+    return;
+  }
   if (urlPath === '/') urlPath = '/index.html';
-  
+
   const filePath = path.join(DIST, urlPath);
-  
-  // Prevent directory traversal
-  if (!filePath.startsWith(DIST)) {
+  const normalized = path.normalize(filePath);
+  const relative = path.relative(DIST, normalized);
+
+  // Prevent directory traversal: reject if path escapes DIST
+  if (relative.startsWith('..') || path.isAbsolute(relative)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;
   }
-  
-  fs.readFile(filePath, (err, data) => {
+
+  fs.readFile(normalized, (err, data) => {
     if (err) {
       // SPA fallback: serve index.html for unknown routes
       if (!path.extname(urlPath)) {
@@ -53,7 +62,7 @@ const server = http.createServer((req, res) => {
       }
       return;
     }
-    const ext = path.extname(filePath);
+    const ext = path.extname(normalized);
     res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
     res.end(data);
   });

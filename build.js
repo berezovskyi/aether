@@ -40,7 +40,9 @@ function compileLivescript() {
           );
           console.log(`  compiled ${entry.name}`);
         } catch (e) {
-          console.error(`  failed: ${entry.name}`);
+          console.error(`  FAILED: ${entry.name}`);
+          console.error(e.stderr?.toString() || e.message);
+          process.exit(1);
         }
       }
     }
@@ -76,15 +78,16 @@ function compileStyles() {
   const outDir = path.join(TMP, 'styles');
   ensureDir(outDir);
   const outFile = path.join(outDir, 'main.css');
-  
-  stylus.render(css, { filename: src }, (err, result) => {
-    if (err) {
-      console.error('  stylus error:', err.message);
-    } else {
-      fs.writeFileSync(outFile, result);
-      console.log('  compiled main.styl');
-    }
-  });
+
+  try {
+    const result = stylus.render(css, { filename: src });
+    fs.writeFileSync(outFile, result);
+    console.log('  compiled main.styl');
+  } catch (err) {
+    console.error('  FAILED: main.styl');
+    console.error(err.message);
+    process.exit(1);
+  }
 }
 
 function copyVendor() {
