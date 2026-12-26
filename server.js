@@ -22,16 +22,6 @@ const MIME = {
 };
 
 const server = http.createServer((req, res) => {
-  // Client IP endpoint — replaces removed external l2.io/ip.js script
-  if (req.url.split('?')[0] === '/api/user-ip') {
-    const ip = req.headers['x-forwarded-for']?.split(',')[0].trim()
-      || req.socket.remoteAddress
-      || '';
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ user_ip: ip }));
-    return;
-  }
-
   let urlPath;
   try {
     urlPath = decodeURIComponent(req.url.split('?')[0]);

@@ -23,7 +23,7 @@ html(ng-app='app')
           button.btn.btn-warning(ng-click="$dismiss()") Cancel
     .container-fluid(ui-view="", autoscroll='false')
     script.
-      fetch('/api/user-ip').then(function(r){return r.json()}).then(function(d){window.user_ip_address=d.user_ip;});
+      fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(d){window.user_ip_address=d.ip;}).catch(function(){});
     script(src='vendor/jquery.min.js')
     script(src='vendor/angular.min.js')
     script(src='vendor/bootstrap.min.js')
