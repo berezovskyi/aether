@@ -1,16 +1,12 @@
+doctype html
 html(ng-app='app')
   head
     title(ng-bind='title') Aether
-    // build:css(app) styles/vendor.css
-    // bower:css
-    link(rel='stylesheet', href='bower_components/nvd3/src/nv.d3.css')
-    link(rel='stylesheet', href='bower_components/components-font-awesome/css/font-awesome.css')
-    // endbower
-    link(rel='stylesheet', href='bower_components/bootstrap/dist/css/bootstrap.css')
-    // endbuild
-    // build:css(.tmp) styles/main.css
+    link(rel='icon', href='data:,')
+    link(rel='stylesheet', href='vendor/nv.d3.min.css')
+    link(rel='stylesheet', href='vendor/font-awesome.min.css')
+    link(rel='stylesheet', href='vendor/bootstrap.min.css')
     link(rel='stylesheet', href='styles/main.css')
-    // endbuild
   body
     script(type="text/ng-template" id="login.html")
       .modal-header: h3.modal-title Authentication required
@@ -26,22 +22,16 @@ html(ng-app='app')
           button.btn.btn-primary(ng-click="$close({password:password,username:username})") Ok
           button.btn.btn-warning(ng-click="$dismiss()") Cancel
     .container-fluid(ui-view="", autoscroll='false')
-    script(type='text/javascript', src='http://l2.io/ip.js?var=user_ip_address')
-    // build:js(app) scripts/vendor.js
-    // bower:js
-    script(src='bower_components/jquery/dist/jquery.js')
-    script(src='bower_components/angular/angular.js')
-    script(src='bower_components/bootstrap/dist/js/bootstrap.js')
-    script(src='bower_components/angular-ui-router/release/angular-ui-router.js')
-    script(src='bower_components/d3/d3.js')
-    script(src='bower_components/nvd3/nv.d3.js')
-    script(src='bower_components/angularjs-nvd3-directives/dist/angularjs-nvd3-directives.js')
-    script(src='bower_components/angular-bootstrap/ui-bootstrap-tpls.js')
-    script(src='bower_components/angular-animate/angular-animate.js')
-    script(src='bower_components/angular-http-auth/src/http-auth-interceptor.js')
-    // endbower
-    // endbuild
-    // build:js(.tmp) scripts/main.js
+    script(src='vendor/jquery.min.js')
+    script(src='vendor/angular.min.js')
+    script(src='vendor/bootstrap.min.js')
+    script(src='vendor/angular-ui-router.min.js')
+    script(src='vendor/d3.min.js')
+    script(src='vendor/nv.d3.min.js')
+    script(src='vendor/angular-animate.min.js')
+    script(src='vendor/ui-bootstrap-tpls.js')
+    script(src='vendor/http-auth-interceptor.min.js')
+    script(src='vendor/angularjs-nvd3-directives.min.js')
     script(src='scripts/httpthrottle/httpThrottleService.js')
     script(src='scripts/sparql/sparqlService.js')
     script(src='scripts/prefix/prefixService.js')
@@ -51,6 +41,3 @@ html(ng-app='app')
     script(src='scripts/viewController.js')
     script(src='scripts/generateController.js')
     script(src='scripts/generateMenuController.js')
-    // inject:partials
-    // endinject
-    // endbuild

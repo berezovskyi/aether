@@ -1,9 +1,9 @@
 angular.module('fi.seco.httpthrottle').value('maxRequests',8)
 
 angular.module('app', [ 'http-auth-interceptor', 'ngAnimate', 'ui.router', 'ui.bootstrap', 'nvd3ChartDirectives', 'fi.seco.sparql', 'fi.seco.void', 'fi.seco.prefix', 'fi.seco.httpthrottle' ])
-  .run ($rootScope,$modal,$http,authService) ->
+  .run ($rootScope,$uibModal,$http,authService) ->
     $rootScope.$on 'event:auth-loginRequired', ->
-      $modal.open({
+      $uibModal.open({
         templateUrl:'login.html'
       }).result.then (auth) ->
         $rootScope.username = auth.username
@@ -68,3 +68,20 @@ angular.module('app', [ 'http-auth-interceptor', 'ngAnimate', 'ui.router', 'ui.b
     })
   .config ($httpProvider) ->
     $httpProvider.interceptors.push('httpThrottler')
+  .config ($provide) ->
+    $provide.decorator('$http', ($delegate) ->
+      # Restore .success()/.error() on $http promises for AngularJS 1.6+ compatibility
+      wrapped = ->
+        promise = $delegate.apply(null, arguments)
+        promise.success = (fn) ->
+          promise.then((response) -> fn(response.data, response.status, response.headers, response.config))
+          promise
+        promise.error = (fn) ->
+          promise.then(null, (response) -> fn(response.data, response.status, response.headers, response.config))
+          promise
+        promise
+      # Copy all static properties/methods from original $http
+      for own key, val of $delegate
+        wrapped[key] = val
+      wrapped
+    )
