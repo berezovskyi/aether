@@ -16,7 +16,7 @@ angular.module('app')
       ret
     !function handleError(data,status,headers,config)
       $scope.queries--
-      if (status==0) then return
+      if (status==0 || status==-1 || !config?) then return
       $scope.errors.push({ errorSource : config.url, errorStatus : status, query : config.query ? config.data, error: data })
     dFormat = d3.format(',d')
     pFormat = d3.format(',.2f')

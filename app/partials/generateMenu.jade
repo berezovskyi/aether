@@ -4,7 +4,7 @@ div
   h4.page-header Generate statistics for
   .form-group(ng-class='{ "has-error": !sparqlEndpointInputValid && sparqlEndpointInputHasFocus, "has-success": sparqlEndpointInputValid && sparqlEndpointInputHasFocus }')
     label.control-label SPARQL Endpoint:
-    i.glyphicon.glyphicon-info-sign.pull-right(tooltip-placement="left",tooltip="If your endpoint isn't working, it may not be setting appropriate CORS headers. If so, you can try it with 'http://ldf.fi/corsproxy/'' prepended (e.g. http://ldf.fi/corsproxy/dbpedia.org/sparql)")
+    i.glyphicon.glyphicon-info-sign.pull-right(uib-tooltip-placement="left",uib-tooltip="If your endpoint isn't working, it may not be setting appropriate CORS headers. If so, you can try it with 'http://ldf.fi/corsproxy/'' prepended (e.g. http://ldf.fi/corsproxy/dbpedia.org/sparql)")
     input.form-control(type='text', ng-model='sparqlEndpointInput', ng-blur='sparqlEndpoint = sparqlEndpointInputValid ? sparqlEndpointInput : sparqlEndpoint ; sparqlEndpointInputHasFocus = !sparqlEndpointInputValid', ng-focus='sparqlEndpointInputHasFocus = true')
   .form-group
     label.control-label Graph:

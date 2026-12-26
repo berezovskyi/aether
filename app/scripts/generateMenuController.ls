@@ -2,6 +2,7 @@ angular.module('app')
   .controller('GenerateMenuCtrl', ($rootScope,$http,$q,$scope,$location,$stateParams,sparql) ->
     $scope.errors=[]
     handleError = (data,status,headers,config) ->
+      if (status==0 || status==-1 || !config?) then return
       $scope.errors.push({ errorSource : config.url, errorStatus : status, query : config.data ? config.params.query, error: data })
     sparqlEndpointInputCheckCanceler = null
     $scope.$watch('sparqlEndpointInput', (newVal) ->

@@ -1311,7 +1311,7 @@ angular.module('fi.seco.void',['fi.seco.sparql']).factory('voidService', (sparql
       _:a prov:startedAtTime "|STARTTIME|"^^xsd:dateTime .
       _:a prov:wasAssociatedWith _:b .
       _:b a prov:Agent .
-      _:b sioc:ip_address "|IPADDRESS|" .
+      |IPADDRESSINFO|
       |ENDUPDATEGRAPH|
     }
   '''
@@ -1460,7 +1460,7 @@ angular.module('fi.seco.void',['fi.seco.sparql']).factory('voidService', (sparql
           .replace(/\|BEGINUPDATEGRAPH\|/g,if updateGraphIRI? && updateGraphIRI!='' then " GRAPH <#{updateGraphIRI}> {" else "")
           .replace(/\|ENDUPDATEGRAPH\|/g,if updateGraphIRI? && updateGraphIRI!='' then " } " else "")
           .replace(/\|SPARQLENDPOINT\|/g,endpoint)
-          .replace(/\|IPADDRESS\|/g,ipaddress)
+          .replace(/\|IPADDRESSINFO\|/g,if ipaddress? && ipaddress!='' then "_:b sioc:ip_address \"#{ipaddress}\" ." else "")
           .replace(/\|STARTTIME\|/g,startTime)
       )
     insertEndTime : (updateEndpoint,updateGraphIRI,datasetIRI,endTime) ->
