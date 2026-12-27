@@ -206,4 +206,6 @@ compileTemplates();
 compileStyles();
 copyVendor();
 copyApp();
+// Prevent Jekyll processing on GitHub Pages
+fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 console.log('Build complete. Output in dist/');
